@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cream: #faf4ea;
+    --ink: #2e2622;
+    --amber: #e8912d;
+    --sage: #7a9b8e;
+
+    /* Font-family stacks referenced by tailwind.config.ts. Backed by the
+       self-hosted @fontsource faces imported in app/layout.tsx. */
+    --font-cairo: "Cairo", sans-serif;
+    --font-tajawal: "Tajawal", sans-serif;
+    --font-poppins: "Poppins", sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    /* Subtle warm texture so the large cream field never feels flat. */
+    background-image:
+      radial-gradient(
+        circle at 15% 20%,
+        rgba(232, 145, 45, 0.06),
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 85% 0%,
+        rgba(122, 155, 142, 0.08),
+        transparent 40%
+      );
+    background-attachment: fixed;
+  }
+
+  /* Headings default to Cairo (Arabic display face). */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-cairo), sans-serif;
+  }
+}
+
+@layer components {
+  /* The signature ILU wordmark: "ILU" in Poppins with "إيلو" beneath it,
+     where the two dots of the letter "ي" glow amber. */
+  .ilu-wordmark {
+    line-height: 0.95;
+  }
+}
+
+@layer utilities {
+  /* Thin, brand-tinted scrollbar. */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Brand-styled range input for the hero timeline slider. */
+.ilu-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c64034, #e8912d, #7a9b8e);
+  outline: none;
+}
+.ilu-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #faf4ea;
+  border: 3px solid #e8912d;
+  box-shadow: 0 4px 12px rgba(46, 38, 34, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.ilu-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+.ilu-range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #faf4ea;
+  border: 3px solid #e8912d;
+  box-shadow: 0 4px 12px rgba(46, 38, 34, 0.25);
+  cursor: pointer;
+}
